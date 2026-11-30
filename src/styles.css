@@ -389,6 +389,8 @@ input::placeholder, textarea::placeholder { color: #adb8ad; }
   .form-fields { grid-template-columns: 1fr; }
   .field--full { grid-column: auto; }
   .option-radio-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  /* iOS Safari 在输入控件字号小于 16px 时会自动放大页面，统一提升到 16px 避免聚焦时缩放。 */
+  input, textarea, select, .select-input { font-size: 16px; }
   .secondary-button { min-height: 44px; }
   .record-filters { grid-template-columns: 1fr; }
   .records-modal__header-actions .secondary-button span { display: none; }
