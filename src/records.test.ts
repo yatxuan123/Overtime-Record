@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRecordSummary, buildYearBreakdown, filterRecords, filterRecordsByPeriod, formatCurrency, formatUnpaidReimbursementLabel, getCompTimeDays, getPendingReimbursements, getRejectedReimbursements, isWeekendDate, listCompTimeEntries, listUnpaidReimbursements, paginateRecords, normalizeRecord, REIMBURSEMENT_STATUS_OPTIONS, sortUnpaidReimbursements, sumCompTimeDays, sumPendingReimbursementAmount, summarizeReimbursementTiming, summarizeReimbursementBatches, TAXI_PROVIDER_OPTIONS } from './records'
+import { buildRecordSummary, buildYearBreakdown, filterRecords, filterRecordsByPeriod, formatCurrency, formatUnpaidReimbursementLabel, getCompTimeDays, getCompTimeExpiresAt, getPendingReimbursements, getRejectedReimbursements, isWeekendDate, listCompTimeEntries, listUnpaidReimbursements, paginateRecords, normalizeRecord, REIMBURSEMENT_STATUS_OPTIONS, sortUnpaidReimbursements, sumCompTimeDays, sumPendingReimbursementAmount, summarizeReimbursementTiming, summarizeReimbursementBatches, TAXI_PROVIDER_OPTIONS } from './records'
 import type { OvertimeRecord } from './types'
 
 describe('record data', () => {
@@ -150,19 +150,33 @@ describe('record data', () => {
     expect(getCompTimeDays({ date: '2026-03-10' })).toBe(0)
   })
 
-  it('flags comp-time days that already expired or are about to expire', () => {
+  it('expires comp-time days at the next lunar new year', () => {
     const records: OvertimeRecord[] = [
-      { id: 'expired', date: '2026-01-03', tookTaxi: false, taxiCost: 0, note: '' },
-      { id: 'soon', date: '2026-07-04', tookTaxi: false, taxiCost: 0, note: '' },
-      { id: 'later', date: '2026-08-08', tookTaxi: false, taxiCost: 0, note: '' },
+      { id: 'jan', date: '2026-01-03', tookTaxi: false, taxiCost: 0, note: '' },
+      { id: 'jul', date: '2026-07-04', tookTaxi: false, taxiCost: 0, note: '' },
+      { id: 'aug', date: '2026-08-08', tookTaxi: false, taxiCost: 0, note: '' },
     ]
 
-    const entries = listCompTimeEntries(records, '2026-09-23')
+    const entries = listCompTimeEntries(records, '2027-01-10')
     const byId = (id: string) => entries.find((entry) => entry.record.id === id)
 
-    expect(byId('expired')).toMatchObject({ expiresAt: '2026-04-03', daysLeft: -173, isExpired: true })
-    expect(byId('soon')).toMatchObject({ expiresAt: '2026-10-04', daysLeft: 11, isExpired: false })
-    expect(byId('later')).toMatchObject({ expiresAt: '2026-11-08', daysLeft: 46, isExpired: false })
+    // 2026 年的调休统一在 2027 年正月初一过期，与加班月份无关。
+    expect(entries.map((entry) => entry.expiresAt)).toEqual(['2027-02-06', '2027-02-06', '2027-02-06'])
+    // 2027-01-10 距离 2027-02-06 还有 27 天。
+    expect(byId('jan')).toMatchObject({ daysLeft: 27, isExpired: false })
+
+    const expired = listCompTimeEntries(records, '2027-02-07').find((entry) => entry.record.id === 'jan')
+    expect(expired).toMatchObject({ daysLeft: -1, isExpired: true })
+  })
+
+  it('picks the next lunar new year from the record year', () => {
+    expect(getCompTimeExpiresAt('2026-01-03')).toBe('2027-02-06')
+    expect(getCompTimeExpiresAt('2026-12-31')).toBe('2027-02-06')
+    expect(getCompTimeExpiresAt('2027-01-01')).toBe('2028-01-26')
+  })
+
+  it('falls back to three months when the lunar new year table has no entry', () => {
+    expect(getCompTimeExpiresAt('2040-05-04', {})).toBe('2040-08-04')
   })
 
   it('filters records by reimbursement status and keyword', () => {

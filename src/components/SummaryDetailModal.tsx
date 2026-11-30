@@ -1,6 +1,6 @@
 import { memo, useCallback, useMemo } from 'react'
 import { CalendarClock, CalendarRange, X } from 'lucide-react'
-import { COMP_TIME_EXPIRING_SOON_DAYS, COMP_TIME_VALIDITY_MONTHS, formatCurrency, formatUnpaidReimbursementLabel, isWithinDays, listCompTimeEntries, listUnpaidReimbursements, sumPendingReimbursementAmount } from '../records'
+import { COMP_TIME_EXPIRING_SOON_DAYS, formatCurrency, formatUnpaidReimbursementLabel, isWithinDays, listCompTimeEntries, listUnpaidReimbursements, sumPendingReimbursementAmount } from '../records'
 import { localDateKey } from '../overtime'
 import type { OvertimeRecord } from '../types'
 import { Modal } from './Modal'
@@ -24,7 +24,7 @@ export const SummaryDetailModal = memo(function SummaryDetailModal({ mode, recor
   const totalCompDays = compTimeEntries.reduce((sum, entry) => sum + entry.days, 0)
   const countLabel = isPending
     ? formatUnpaidReimbursementLabel(unpaidReimbursements)
-    : `共 ${totalCompDays} 天调休 · 按 ${COMP_TIME_VALIDITY_MONTHS} 个月有效期估算`
+    : `共 ${totalCompDays} 天调休 · 有效期至次年农历正月初一`
 
   return <Modal onClose={onClose} backdropClassName="pending-detail-backdrop" panelClassName={`pending-detail-modal summary-detail-modal summary-detail-modal--${mode}`} labelledBy="summary-detail-title">
     <header className="pending-detail-modal__header">

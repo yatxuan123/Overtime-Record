@@ -45,6 +45,7 @@ describe('SummaryDetailModal', () => {
     expect(markup).toContain('调休明细')
     expect(markup).toContain('2026-08-08')
     expect(markup).toContain('共 1 天调休')
+    expect(markup).toContain('有效期至次年农历正月初一')
     expect(markup).toContain('调休 1 天')
     expect(markup).not.toContain('2026-08-03')
   })

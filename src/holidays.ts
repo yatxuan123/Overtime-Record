@@ -72,6 +72,29 @@ export const MAKEUP_WORKDAYS: ReadonlyArray<string> = [
   '2026-10-10',
 ]
 
+/**
+ * 春节（农历正月初一）对应的公历日期，用于计算调休有效期：
+ * 加班日期所在自然年的次年农历正月初一。
+ *
+ * 数据来源：公开农历年表（维基百科「正月初一」）及国务院节假日安排通知。
+ *   2027 年通知：http://wcyq.rikaze.gov.cn/public-wj-detail.thtml?cid=731221
+ * 2033 年存在闰月排布争议，此处采用主流口径 1 月 31 日，扩表前请复核。
+ * 每年国务院公布次年放假安排时可顺带核对新增年份，不要凭印象猜测日期。
+ */
+export const SPRING_FESTIVAL_DATES: Readonly<Record<number, string>> = {
+  2025: '2025-01-29',
+  2026: '2026-02-17',
+  2027: '2027-02-06',
+  2028: '2028-01-26',
+  2029: '2029-02-13',
+  2030: '2030-02-03',
+  2031: '2031-01-23',
+  2032: '2032-02-11',
+  2033: '2033-01-31',
+  2034: '2034-02-19',
+  2035: '2035-02-08',
+}
+
 export type HolidayTables = {
   holidayDates: Readonly<Record<string, number>>
   makeupWorkdays: ReadonlySet<string>

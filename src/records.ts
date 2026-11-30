@@ -1,4 +1,4 @@
-import { DEFAULT_HOLIDAY_TABLES, type HolidayTables } from './holidays'
+import { DEFAULT_HOLIDAY_TABLES, SPRING_FESTIVAL_DATES, type HolidayTables } from './holidays'
 import { localDateKey } from './overtime'
 import type { OvertimeRecord, ReimbursementBatch, ReimbursementStatus, TaxiProvider } from './types'
 
@@ -18,7 +18,8 @@ export const REIMBURSEMENT_STATUS_OPTIONS: ReadonlyArray<{ value: ReimbursementS
 
 // 超过这个天数还没到账，提醒面板会升级为「已超期」。
 export const NORMAL_REIMBURSEMENT_WINDOW_DAYS = 30
-// 调休的有效期，以及进入「即将过期」提示的剩余天数。
+// 调休有效期按「加班日期所在年份的次年农历正月初一」计算；
+// 春节日期表缺少年份时，回退到这个月数估算，避免旧数据或超远未来年份无法显示。
 export const COMP_TIME_VALIDITY_MONTHS = 3
 export const COMP_TIME_EXPIRING_SOON_DAYS = 30
 
@@ -68,13 +69,19 @@ export function sumCompTimeDays(records: OvertimeRecord[], period?: string, tabl
     .reduce((sum, record) => sum + getCompTimeDays(record, tables), 0)
 }
 
+// 调休有效期（已确认的公司口径）：加班日期所在自然年的次年农历正月初一。
+export function getCompTimeExpiresAt(dateKey: string, springFestivals: Readonly<Record<number, string>> = SPRING_FESTIVAL_DATES): string {
+  const recordYear = Number(dateKey.slice(0, 4))
+  return springFestivals[recordYear + 1] ?? addMonths(dateKey, COMP_TIME_VALIDITY_MONTHS)
+}
+
 // 把每一条产生调休的记录换算成带有效期的条目，用于提示「即将过期 / 已过期」。
-export function listCompTimeEntries(records: OvertimeRecord[], today: string, validityMonths = COMP_TIME_VALIDITY_MONTHS, tables: HolidayTables = DEFAULT_HOLIDAY_TABLES): CompTimeEntry[] {
+export function listCompTimeEntries(records: OvertimeRecord[], today: string, tables: HolidayTables = DEFAULT_HOLIDAY_TABLES): CompTimeEntry[] {
   return records
     .map((record) => ({ record, days: getCompTimeDays(record, tables) }))
     .filter((entry) => entry.days > 0)
     .map((entry) => {
-      const expiresAt = addMonths(entry.record.date, validityMonths)
+      const expiresAt = getCompTimeExpiresAt(entry.record.date)
       const daysLeft = signedDifferenceInDays(today, expiresAt)
       return { ...entry, expiresAt, daysLeft, isExpired: daysLeft < 0 }
     })
