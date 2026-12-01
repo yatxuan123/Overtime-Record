@@ -1,5 +1,5 @@
 {
-  "version": 70,
+  "version": 71,
   "records": [
     {
       "id": "a38ed867-b5cc-4f60-b5a0-bd8050859e5b",
@@ -9,7 +9,6 @@
       "taxiProvider": "didi",
       "taxiProviderOther": "",
       "reimbursementStatus": "unsubmitted",
-      "reimbursementPaidAt": "",
       "note": ""
     },
     {
@@ -140,8 +139,8 @@
       "taxiProvider": "didi",
       "taxiProviderOther": "",
       "reimbursementStatus": "paid",
-      "note": "",
-      "reimbursementPaidAt": "2026-09-28"
+      "reimbursementPaidAt": "2026-09-28",
+      "note": ""
     },
     {
       "id": "52a949e3-7fd1-471d-b325-090347cc5f7b",
