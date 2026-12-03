@@ -1,5 +1,5 @@
 {
-  "version": 71,
+  "version": 72,
   "records": [
     {
       "id": "a38ed867-b5cc-4f60-b5a0-bd8050859e5b",
@@ -38,9 +38,10 @@
       "taxiCost": 112.6,
       "taxiProvider": "didi",
       "taxiProviderOther": "",
-      "reimbursementStatus": "submitted",
+      "reimbursementStatus": "paid",
       "note": "",
-      "reimbursementBatchId": "7dbf288e-d92b-48e9-9a51-1296e8712bd8"
+      "reimbursementBatchId": "7dbf288e-d92b-48e9-9a51-1296e8712bd8",
+      "reimbursementPaidAt": "2026-12-03"
     },
     {
       "id": "ecef89e8-49db-4016-aea7-2cd352c04504",
@@ -139,8 +140,8 @@
       "taxiProvider": "didi",
       "taxiProviderOther": "",
       "reimbursementStatus": "paid",
-      "reimbursementPaidAt": "2026-09-28",
-      "note": ""
+      "note": "",
+      "reimbursementPaidAt": "2026-09-28"
     },
     {
       "id": "52a949e3-7fd1-471d-b325-090347cc5f7b",
@@ -306,9 +307,12 @@
         "a5448161-f754-4a81-8a43-ce41dd764f20"
       ],
       "expectedAmount": 112.6,
-      "status": "submitted",
+      "status": "paid",
       "note": "创建于 2026-11-25",
-      "submittedAt": "2026-11-25"
+      "submittedAt": "2026-11-25",
+      "actualPaidAmount": 112.6,
+      "paidAt": "2026-12-03",
+      "reconciliation": "matched"
     }
   ],
   "reimbursementPolicy": {
