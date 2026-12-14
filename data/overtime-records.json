@@ -1,6 +1,17 @@
 {
-  "version": 72,
+  "version": 73,
   "records": [
+    {
+      "id": "8bd4efa1-68c1-4718-a241-a645213f1d06",
+      "date": "2026-12-14",
+      "tookTaxi": false,
+      "taxiCost": 0,
+      "taxiProvider": "",
+      "taxiProviderOther": "",
+      "reimbursementStatus": "unsubmitted",
+      "reimbursementPaidAt": "",
+      "note": ""
+    },
     {
       "id": "a38ed867-b5cc-4f60-b5a0-bd8050859e5b",
       "date": "2026-11-27",
